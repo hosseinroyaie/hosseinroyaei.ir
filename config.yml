@@ -1,0 +1,68 @@
+# پنل مدیریت وب‌سایت حسین رویائی
+backend:
+  name: github
+  repo: hosseinroyaie/hosseinroyaei.ir
+  branch: main
+  auth_methods:
+    - token
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+locale: fa
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: posts
+    label: مقالات حقوقی
+    label_singular: مقاله
+    folder: content/posts
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} — {{date}}"
+    sortable_fields:
+      - date
+      - title
+    fields:
+      - label: عنوان مقاله
+        name: title
+        widget: string
+      - label: نشانی کوتاه (انگلیسی)
+        name: slug
+        widget: string
+        hint: "برای نمونه: cheque-liability"
+      - label: تاریخ انتشار
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: توضیحات سئو
+        name: description
+        widget: text
+        hint: "خلاصه‌ای روشن و اختصاصی برای نمایش در نتایج جست‌وجو."
+      - label: دسته‌بندی
+        name: category
+        widget: select
+        options:
+          - دعاوی اسناد تجاری
+          - حقوق شرکت‌ها و تجارت
+          - قراردادها
+          - حقوق املاک
+          - اجرای احکام مدنی
+          - یادداشت‌های حقوقی
+      - label: کلیدواژه‌ها
+        name: tags
+        widget: list
+        required: false
+      - label: تصویر شاخص
+        name: featured_image
+        widget: image
+        required: false
+      - label: متن مقاله
+        name: body
+        widget: markdown
