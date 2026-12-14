@@ -11,7 +11,7 @@ public_folder: /images/uploads
 
 locale: fa
 
-publish_mode: editorial_workflow
+publish_mode: simple
 
 collections:
   - name: posts
