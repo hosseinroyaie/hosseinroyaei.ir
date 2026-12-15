@@ -115,11 +115,11 @@ const cards = posts.length ? posts.map(p => `
   <a class="read" href="/blog/${esc(p.slug)}/">مطالعه مقاله ←</a>
 </article>`).join("\n") : `<div class="post"><h2>مقالات به‌زودی منتشر می‌شوند</h2><p>یادداشت‌ها و تحلیل‌های حقوقی در این بخش منتشر خواهند شد.</p></div>`;
 
-const blogBody = `<section class="hero"><div class="container"><div class="eyebrow">دانش و تحلیل حقوقی</div><h1>مقالات و یادداشت‌های حقوقی</h1><p>مطالب تحلیلی در حوزه اسناد تجاری، حقوق شرکت‌ها، قراردادها، املاک و اجرای احکام مدنی.</p></div></section>
+const blogBody = `<section class="hero"><div class="container"><div class="eyebrow">دانش و تحلیل حقوقی</div><h1>مقالات حقوقی وکیل حسین رویائی</h1><p>مطالب تحلیلی در حوزه اسناد تجاری، حقوق شرکت‌ها، قراردادها، املاک و اجرای احکام مدنی.</p></div></section>
 <main class="container"><p class="intro">آخرین مقالات و یادداشت‌های منتشرشده</p><div class="posts">${cards}</div></main>`;
 mkdir(path.join(DIST, "blog"));
 fs.writeFileSync(path.join(DIST, "blog", "index.html"),
-  shell("مقالات حقوقی | حسین رویائی", "مقالات و یادداشت‌های حقوقی حسین رویائی، وکیل پایه یک دادگستری.", `${SITE}/blog/`, blogBody), "utf8");
+  shell("مقالات حقوقی وکیل حسین رویائی", "مقالات و یادداشت‌های حقوقی وکیل حسین رویائی، وکیل پایه یک دادگستری.", `${SITE}/blog/`, blogBody), "utf8");
 
 for (const p of posts) {
   const imageHtml = p.image ? `<img class="featured" src="${esc(p.image)}" alt="${esc(p.title)}">` : "";
