@@ -44,6 +44,19 @@ section{padding:70px 0}.section-head{margin-bottom:30px}.section-head small{colo
 #practice .cards .card:nth-child(odd):not(.primary) .num{color:#a78346}
 #practice .cards .card:nth-child(odd):not(.primary) h3{color:#182b45}
 #practice .cards .card:nth-child(odd):not(.primary) p{color:#657184}
+/* Strict alternating palette: navy, light, navy, light... */
+#practice .cards>.card:nth-child(odd){background:linear-gradient(145deg,#172b46,#223b5c)!important;border-color:#b99a60!important;box-shadow:0 14px 30px rgba(23,43,70,.12)}
+#practice .cards>.card:nth-child(odd):after{background:#d5b879}
+#practice .cards>.card:nth-child(odd) .card-icon{background:rgba(255,255,255,.08);border-color:rgba(213,184,121,.65);color:#e0c58f}
+#practice .cards>.card:nth-child(odd) .num{color:#e0c58f}
+#practice .cards>.card:nth-child(odd) h3{color:#fff}
+#practice .cards>.card:nth-child(odd) p{color:#d4dce6}
+#practice .cards>.card:nth-child(even){background:rgba(255,255,255,.96)!important;border-color:#e5e0d5!important;box-shadow:0 8px 24px rgba(24,39,61,.045)}
+#practice .cards>.card:nth-child(even):after{background:#c6a66a}
+#practice .cards>.card:nth-child(even) .card-icon{background:#f7f3e9;border-color:#e6d8b8;color:#98743a}
+#practice .cards>.card:nth-child(even) .num{color:#a78346}
+#practice .cards>.card:nth-child(even) h3{color:#182b45}
+#practice .cards>.card:nth-child(even) p{color:#657184}
 #practice .card.primary:after{background:#d5b879}
 #practice .card.primary .card-icon{background:rgba(255,255,255,.08);border-color:rgba(213,184,121,.65);color:#e0c58f}
 #practice .card.primary .num{color:#e0c58f}
