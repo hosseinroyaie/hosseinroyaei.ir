@@ -25,7 +25,7 @@ footer{background:#0b1525;color:#aeb8c6;padding:22px 0;font-size:13px}.foot{disp
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero-visual{justify-self:center;width:min(100%,440px);order:-1}.hero-visual img{max-height:250px;object-fit:cover}.nav{align-items:flex-start;padding:13px 0;flex-direction:column}nav{gap:10px 16px}.hero{padding:62px 0}.about-grid,.cards,.media{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column}section{padding:54px 0}}
 
 /* About section visual refresh */
-.about-showcase{display:grid;grid-template-columns:.82fr 1.18fr;gap:26px;align-items:stretch;direction:ltr}.about-art,.about-copy{direction:rtl}
+.about-showcase{display:block;width:100%;direction:rtl}.about-copy{width:100%;max-width:none;direction:rtl}
 .about-art{position:relative;min-height:560px;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 50% 35%,#304766 0,#1b304c 38%,#101d32 78%);border:1px solid rgba(198,166,106,.55);display:flex;align-items:center;justify-content:center;padding:30px}
 .about-art:before,.about-art:after{content:"";position:absolute;border:1px solid rgba(198,166,106,.25);border-radius:50%;width:310px;height:310px}
 .about-art:after{width:390px;height:390px}
@@ -37,7 +37,7 @@ footer{background:#0b1525;color:#aeb8c6;padding:22px 0;font-size:13px}.foot{disp
 .about-credentials{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
 .about-credential{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:15px 13px;text-align:center}
 .about-credential b{display:block;color:var(--navy);font-size:15px}.about-credential span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-@media(max-width:850px){.about-showcase{grid-template-columns:1fr}.about-art{min-height:300px}.about-credentials{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.about-showcase{display:block}.about-copy{width:100%}.about-credentials{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.about-copy{padding:22px}.about-credentials{gap:8px}.about-credential{padding:12px 8px}}
 </style>
 <script type="application/ld+json">
