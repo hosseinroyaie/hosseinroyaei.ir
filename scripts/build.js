@@ -134,7 +134,7 @@ for (const p of posts) {
   const dir = path.join(DIST, "blog", p.slug);
   mkdir(dir);
   fs.writeFileSync(path.join(dir, "index.html"),
-    shell(`${p.title} | حسین رویائی`, p.description || p.title, p.url, articleBody, "article", {"@context":"https://schema.org","@type":"Article","headline":p.title,"description":p.description || p.title,"mainEntityOfPage":{"@type":"WebPage","@id":p.url},"url":p.url,"inLanguage":"fa-IR","author":{"@type":"Person","name":"حسین رویائی","url":`${SITE}/`},...(p.date ? {"datePublished":new Date(p.date).toISOString()} : {})}), "utf8");
+    shell(`${p.title} | حسین رویائی`, p.description || p.title, p.url, articleBody, "article", {"@context":"https://schema.org","@type":"Article","headline":p.title,"description":p.description || p.title,"mainEntityOfPage":{"@type":"WebPage","@id":p.url},"url":p.url,"inLanguage":"fa-IR","author":{"@type":"Person","name":"حسین رویائی","url":`${SITE}/`},...(p.date && !Number.isNaN(new Date(p.date).getTime()) ? {"datePublished":new Date(p.date).toISOString()} : {})}), "utf8");
 }
 
 const sitemapUrls = [`${SITE}/`, `${SITE}/blog/`, ...posts.map(p => p.url)];
