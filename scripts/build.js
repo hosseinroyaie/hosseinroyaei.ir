@@ -31,7 +31,7 @@ function dateFa(d) {
   if (Number.isNaN(dt.getTime())) return String(d);
   return new Intl.DateTimeFormat("fa-IR", { year:"numeric", month:"long", day:"numeric" }).format(dt);
 }
-function shell(title, description, canonical, body, type = "website") {
+function shell(title, description, canonical, body, type = "website", structuredData = null) {
   return `<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -43,9 +43,13 @@ function shell(title, description, canonical, body, type = "website") {
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="${esc(type)}">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="وکیل حسین رویائی">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
+<meta name="twitter:card" content="summary">
+${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -119,7 +123,7 @@ const blogBody = `<section class="hero"><div class="container"><div class="eyebr
 <main class="container"><p class="intro">آخرین مقالات و یادداشت‌های منتشرشده</p><div class="posts">${cards}</div></main>`;
 mkdir(path.join(DIST, "blog"));
 fs.writeFileSync(path.join(DIST, "blog", "index.html"),
-  shell("مقالات حقوقی وکیل حسین رویائی", "مقالات و یادداشت‌های حقوقی وکیل حسین رویائی، وکیل پایه یک دادگستری.", `${SITE}/blog/`, blogBody), "utf8");
+  shell("مقالات حقوقی وکیل حسین رویائی", "مقالات و یادداشت‌های حقوقی وکیل حسین رویائی، وکیل پایه یک دادگستری.", `${SITE}/blog/`, blogBody, "website", {"@context":"https://schema.org","@type":"CollectionPage","name":"مقالات حقوقی وکیل حسین رویائی","url":`${SITE}/blog/`,"inLanguage":"fa-IR","about":{"@type":"Person","name":"حسین رویائی","url":`${SITE}/`}}), "utf8");
 
 for (const p of posts) {
   const imageHtml = p.image ? `<img class="featured" src="${esc(p.image)}" alt="${esc(p.title)}">` : "";
@@ -130,7 +134,7 @@ for (const p of posts) {
   const dir = path.join(DIST, "blog", p.slug);
   mkdir(dir);
   fs.writeFileSync(path.join(dir, "index.html"),
-    shell(`${p.title} | حسین رویائی`, p.description || p.title, p.url, articleBody, "article"), "utf8");
+    shell(`${p.title} | حسین رویائی`, p.description || p.title, p.url, articleBody, "article", {"@context":"https://schema.org","@type":"Article","headline":p.title,"description":p.description || p.title,"mainEntityOfPage":{"@type":"WebPage","@id":p.url},"url":p.url,"inLanguage":"fa-IR","author":{"@type":"Person","name":"حسین رویائی","url":`${SITE}/`},...(p.date ? {"datePublished":new Date(p.date).toISOString()} : {})}), "utf8");
 }
 
 const sitemapUrls = [`${SITE}/`, `${SITE}/blog/`, ...posts.map(p => p.url)];
