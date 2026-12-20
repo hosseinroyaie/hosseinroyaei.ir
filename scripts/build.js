@@ -90,6 +90,7 @@ mkdir(DIST);
 copy(path.join(ROOT, "index.html"), path.join(DIST, "index.html"));
 copy(path.join(ROOT, "admin"), path.join(DIST, "admin"));
 copy(path.join(ROOT, "images"), path.join(DIST, "images"));
+copy(path.join(ROOT, "about-hossein-royaei"), path.join(DIST, "about-hossein-royaei"));
 
 const files = fs.existsSync(POSTS) ? fs.readdirSync(POSTS).filter(f => f.endsWith(".md")) : [];
 const posts = [];
@@ -138,7 +139,7 @@ for (const p of posts) {
     shell(`${p.title} | حسین رویائی`, p.description || p.title, p.url, articleBody, "article", {"@context":"https://schema.org","@type":"Article","headline":p.title,"description":p.description || p.title,"mainEntityOfPage":{"@type":"WebPage","@id":p.url},"url":p.url,"inLanguage":"fa-IR","author":{"@type":"Person","name":"حسین رویائی","url":`${SITE}/`},...(p.date && !Number.isNaN(new Date(p.date).getTime()) ? {"datePublished":new Date(p.date).toISOString()} : {})}), "utf8");
 }
 
-const sitemapUrls = [`${SITE}/`, `${SITE}/blog/`, ...posts.map(p => p.url)];
+const sitemapUrls = [`${SITE}/`, `${SITE}/about-hossein-royaei/`, `${SITE}/blog/`, ...posts.map(p => p.url)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(u => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>`;
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemap, "utf8");
 
