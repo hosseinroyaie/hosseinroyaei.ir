@@ -120,7 +120,7 @@ const cards = posts.length ? posts.map(p => `
 </article>`).join("\n") : `<div class="post"><h2>مقالات به‌زودی منتشر می‌شوند</h2><p>یادداشت‌ها و تحلیل‌های حقوقی در این بخش منتشر خواهند شد.</p></div>`;
 
 const blogBody = `<section class="hero"><div class="container"><div class="eyebrow">دانش و تحلیل حقوقی</div><h1>مقالات حقوقی وکیل حسین رویائی</h1><p>مطالب تحلیلی در حوزه اسناد تجاری، حقوق شرکت‌ها، قراردادها، املاک و اجرای احکام مدنی.</p></div></section>
-<main class="container"><p class="intro">آخرین مقالات و یادداشت‌های منتشرشده</p><div class="posts">${cards}</div></main>`;
+<main class="container"><p class="intro">آخرین مقالات و یادداشت‌های منتشرشده؛ برای آشنایی با خدمات حقوقی <a href="/" style="color:#8a682f;font-weight:700">وکیل حسین رویائی، وکیل پایه یک دادگستری</a> و حوزه‌های فعالیت ایشان نیز می‌توانید صفحه اصلی را ببینید.</p><div class="posts">${cards}</div></main>`;
 mkdir(path.join(DIST, "blog"));
 fs.writeFileSync(path.join(DIST, "blog", "index.html"),
   shell("مقالات حقوقی وکیل حسین رویائی", "مقالات و یادداشت‌های حقوقی وکیل حسین رویائی، وکیل پایه یک دادگستری.", `${SITE}/blog/`, blogBody, "website", {"@context":"https://schema.org","@type":"CollectionPage","name":"مقالات حقوقی وکیل حسین رویائی","url":`${SITE}/blog/`,"inLanguage":"fa-IR","about":{"@type":"Person","name":"حسین رویائی","url":`${SITE}/`}}), "utf8");
@@ -130,6 +130,7 @@ for (const p of posts) {
   const articleBody = `<main class="container"><a class="back" href="/blog/">← بازگشت به مقالات</a><article class="article">
 <div class="meta">${esc(p.category)}${p.date ? " · " + esc(dateFa(p.date)) : ""}</div>
 <h1>${esc(p.title)}</h1>${imageHtml}<div class="article-content">${p.html}</div>
+<div class="author-note" style="margin-top:38px;padding:22px;border:1px solid #e3d4b5;border-right:4px solid #c6a66a;border-radius:8px;background:#faf8f3"><strong style="color:#101d32">نیاز به بررسی حقوقی در زمینه چک و اسناد تجاری دارید؟</strong><p style="margin:8px 0">برای آشنایی با سوابق و حوزه‌های فعالیت <a href="/" style="color:#8a682f;font-weight:700">وکیل حسین رویائی، وکیل پایه یک دادگستری</a>، عضو کانون وکلای دادگستری مرکز، به صفحه اصلی مراجعه کنید. همچنین می‌توانید <a href="/#contact" style="color:#8a682f;font-weight:700">از طریق راه‌های ارتباطی</a> با دفتر تماس بگیرید.</p><a class="read" href="/blog/">مطالعه سایر مقالات حقوقی ←</a></div>
 </article></main>`;
   const dir = path.join(DIST, "blog", p.slug);
   mkdir(dir);
