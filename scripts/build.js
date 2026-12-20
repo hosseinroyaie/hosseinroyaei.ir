@@ -136,5 +136,8 @@ for (const p of posts) {
 const sitemapUrls = [`${SITE}/`, `${SITE}/blog/`, ...posts.map(p => p.url)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(u => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>`;
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemap, "utf8");
+
+const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
+fs.writeFileSync(path.join(DIST, "robots.txt"), robots, "utf8");
 fs.writeFileSync(path.join(DIST, "_redirects"), "/blog /blog/ 301\n", "utf8");
 console.log(`Built site with ${posts.length} published article(s).`);
