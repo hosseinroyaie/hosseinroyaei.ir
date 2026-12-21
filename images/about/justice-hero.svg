@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071525"/><stop offset=".55" stop-color="#17334d"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".4" stop-color="#d9b66f"/><stop offset="1" stop-color="#8f6930"/></linearGradient>
+ <linearGradient id="book" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#253b55"/><stop offset="1" stop-color="#0b1728"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#d4aa60" stop-opacity=".2"/><stop offset="1" stop-color="#d4aa60" stop-opacity="0"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="1120" cy="390" r="520" fill="url(#glow)"/>
+<path d="M0 730H1600V900H0Z" fill="#080f19"/>
+<path d="M0 735H1600" stroke="#b48b4b" stroke-width="5" opacity=".8"/>
+<!-- bookshelf -->
+<g opacity=".82">
+ <path d="M1020 70H1550V680H1020Z" fill="#101d2d" stroke="#a57d40" stroke-width="8"/>
+ <path d="M1020 250H1550M1020 455H1550" stroke="#b28b4d" stroke-width="13"/>
+ <g fill="url(#book)" stroke="#d0aa67" stroke-width="2">
+  <rect x="1050" y="92" width="46" height="148" rx="4"/><rect x="1104" y="108" width="54" height="132" rx="4"/><rect x="1165" y="84" width="45" height="156" rx="4"/><rect x="1217" y="103" width="58" height="137" rx="4"/><rect x="1283" y="88" width="45" height="152" rx="4"/><rect x="1335" y="110" width="58" height="130" rx="4"/><rect x="1400" y="88" width="49" height="152" rx="4"/><rect x="1457" y="101" width="68" height="139" rx="4"/>
+  <rect x="1050" y="274" width="55" height="168" rx="4"/><rect x="1112" y="290" width="45" height="152" rx="4"/><rect x="1165" y="270" width="64" height="172" rx="4"/><rect x="1237" y="292" width="45" height="150" rx="4"/><rect x="1290" y="274" width="55" height="168" rx="4"/><rect x="1352" y="285" width="48" height="157" rx="4"/><rect x="1408" y="270" width="55" height="172" rx="4"/><rect x="1470" y="294" width="55" height="148" rx="4"/>
+ </g>
+ <g stroke="#d6b574" stroke-width="3" opacity=".7"><path d="M1060 125h25m-25 9h25m-25 9h25M1176 125h23m-23 9h23m-23 9h23M1300 320h34m-34 10h34m-34 10h34"/></g>
+</g>
+<!-- justice statue silhouette -->
+<g transform="translate(840 120)" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="0" cy="50" r="33" fill="#18283b"/>
+ <path d="M-25 92Q-65 160 -40 260L-65 420M22 100Q65 180 38 260L75 420M-42 170L-180 240M45 166L175 220M-10 115L-5 330M-5 330L-95 470M-5 330L95 470"/>
+ <path d="M-180 240L-260 240M-260 240L-300 350H-220Z M175 220L260 220M260 220L220 340H300Z" />
+ <path d="M-300 350Q-260 390 -220 350M220 340Q260 380 300 340" />
+ <path d="M-5 125L-100 35M-100 35L-135 60M-100 35L-72 0"/>
+</g>
+<!-- foreground desk -->
+<path d="M0 690Q420 640 820 700T1600 680V900H0Z" fill="#241b16"/>
+<path d="M0 710Q500 665 900 715T1600 700" fill="none" stroke="#bd9655" stroke-width="5" opacity=".8"/>
+<!-- law books -->
+<g transform="translate(110 550)">
+ <rect x="0" y="115" width="450" height="75" rx="8" fill="#101c2c" stroke="url(#gold)" stroke-width="5"/>
+ <rect x="22" y="35" width="430" height="78" rx="8" fill="#18283b" stroke="url(#gold)" stroke-width="5"/>
+ <rect x="48" y="-45" width="390" height="76" rx="8" fill="#0c1727" stroke="url(#gold)" stroke-width="5"/>
+ <g fill="#e7ca8e" font-family="serif" font-size="29" text-anchor="middle"><text x="240" y="3">حقوق مدنی</text><text x="238" y="87">آیین دادرسی مدنی</text><text x="225" y="165">حقوق تجارت</text></g>
+ <g stroke="#d8b574" stroke-width="3"><path d="M30 50v45m25-120v65m-5 95v55M420 50v45m-10-120v65m5 95v55"/></g>
+</g>
+<!-- scales on desk -->
+<g transform="translate(780 560)" stroke="url(#gold)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 160V-170M-180 -110H180M0 -170L-28 -205H28Z"/>
+ <path d="M-155 -110L-210 10M-155 -110L-100 10M155 -110L100 10M155 -110L210 10"/>
+ <path d="M-230 10Q-155 70 -80 10M80 10Q155 70 230 10"/>
+ <path d="M-95 160H95M-60 190H60"/>
+ <circle cy="-220" r="15" fill="url(#gold)"/>
+</g>
+<!-- gavel -->
+<g transform="translate(1250 675) rotate(-24)">
+ <rect x="-18" y="-25" width="330" height="55" rx="25" fill="#3b241b" stroke="url(#gold)" stroke-width="8"/>
+ <rect x="-100" y="-80" width="155" height="110" rx="25" fill="#3b241b" stroke="url(#gold)" stroke-width="9"/>
+ <path d="M-78 -68H32" stroke="#e6c27f" stroke-width="10"/>
+ <ellipse cx="70" cy="5" rx="30" ry="15" fill="#d0a45b" opacity=".35"/>
+</g>
+<rect width="1600" height="900" fill="none" stroke="#c6a363" stroke-width="12" opacity=".25"/>
+</svg>
